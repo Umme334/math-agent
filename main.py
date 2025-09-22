@@ -1,23 +1,14 @@
-from decouple import config
-from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel, Runner
+
+from agents import  Runner, set_tracing_disabled, enable_verbose_stdout_logging
+from my_agent.math_agent import agent
+
+set_tracing_disabled(True)
+enable_verbose_stdout_logging()
 
 
-
-key = config("GEMINI_API_KEY")
-base_url = config("BASE_URL")
-
-
-gemini_client = AsyncOpenAI(api_key=key, base_url=base_url)
-
-MODEL = OpenAIChatCompletionsModel(model="gemini-2.5-flash", openai_client=gemini_client)
-
-
-agent = Agent(
-    name="Aliya",
-    instructions="you are helpfull assistant.",
-    model=MODEL
-)
-
-res = Runner.run_sync(starting_agent=agent,input="nashte me kyakhaon i am from pakistan" )
+res = Runner.run_sync(
+    starting_agent=agent,
+     input="2+2=?  "
+       )
 
 print(res.final_output)
